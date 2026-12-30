@@ -4,23 +4,36 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.Positive;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 @Entity
+@Table(name = "cadastro_livros")
 public class Livro {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @NotBlank
     private String titulo;
+    @NotBlank
     private String autor;
-    private Integer anoPublicacao;
+    @NotNull
+    @PastOrPresent
+    private LocalDate anoPublicacao;
+    @NotNull
+    @Positive
     private BigDecimal preco;
 
     public Livro() {
     }
 
-    public Livro(String titulo, String autor, Integer anoPublicacao, BigDecimal preco) {
+    public Livro(String titulo, String autor, LocalDate anoPublicacao, BigDecimal preco) {
         this.titulo = titulo;
         this.autor = autor;
         this.anoPublicacao = anoPublicacao;
@@ -47,11 +60,11 @@ public class Livro {
         this.autor = autor;
     }
 
-    public Integer getAnoPublicacao() {
+    public LocalDate getAnoPublicacao() {
         return anoPublicacao;
     }
 
-    public void setAnoPublicacao(Integer anoPublicacao) {
+    public void setAnoPublicacao(LocalDate anoPublicacao) {
         this.anoPublicacao = anoPublicacao;
     }
 
